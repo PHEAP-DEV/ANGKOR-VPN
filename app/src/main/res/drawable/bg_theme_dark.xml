@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Pure obsidian foundation -->
+    <item>
+        <color android:color="#FF030407" />
+    </item>
+    <!-- Desaturated whisper-subtle Angkor Wat architectural silhouette -->
+    <item>
+        <bitmap
+            android:alpha="0.58"
+            android:gravity="fill"
+            android:src="@drawable/img_angkor_luxury_dark_1797777178372" />
+    </item>
+    <!-- Royal black neutral vignette suppressing blue cast for pure Black + Silver -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#98050608"
+                android:endColor="#EC030407"
+                android:startColor="#CC030407"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Soft brushed silver spotlight behind orb -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.30"
+                android:endColor="#00030407"
+                android:gradientRadius="320dp"
+                android:startColor="#26E2E8F0"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- Subtle platinum bottom reflection -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.90"
+                android:endColor="#00030407"
+                android:gradientRadius="240dp"
+                android:startColor="#18CBD5E1"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

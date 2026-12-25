@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Deep obsidian emerald foundation -->
+    <item>
+        <color android:color="#FF030A07" />
+    </item>
+    <!-- Angkor Wat silhouette -->
+    <item>
+        <bitmap
+            android:alpha="0.68"
+            android:gravity="fill"
+            android:src="@drawable/img_angkor_luxury_dark_1797777178372" />
+    </item>
+    <!-- Royal emerald atmospheric wash -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#88041A12"
+                android:endColor="#E8030A07"
+                android:startColor="#C003140E"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Emerald halo behind Connect orb -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.30"
+                android:endColor="#00030A07"
+                android:gradientRadius="360dp"
+                android:startColor="#4410B981"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- Subtle jade bottom reflection -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.90"
+                android:endColor="#00030A07"
+                android:gradientRadius="260dp"
+                android:startColor="#2634D399"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

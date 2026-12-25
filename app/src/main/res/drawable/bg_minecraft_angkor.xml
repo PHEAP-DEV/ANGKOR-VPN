@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Deep black luxury foundation -->
+    <item>
+        <color android:color="#FF03050A" />
+    </item>
+    <!-- Cinematic 3D Angkor Wat silhouette with electric blue rim lighting -->
+    <item>
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/img_angkor_luxury_dark_1797777178372" />
+    </item>
+    <!-- Deep navy atmospheric depth vignette -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#28071426"
+                android:endColor="#C803050A"
+                android:startColor="#7203050A"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Upper electric blue aura behind 3D Connect orb -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.30"
+                android:endColor="#0003050A"
+                android:gradientRadius="360dp"
+                android:startColor="#3C168BFF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- Lower cyan water-reflection glow behind floating navigation -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.90"
+                android:endColor="#0003050A"
+                android:gradientRadius="280dp"
+                android:startColor="#2A38BDF8"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

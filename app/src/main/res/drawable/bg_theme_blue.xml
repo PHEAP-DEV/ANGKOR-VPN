@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Deep royal navy foundation -->
+    <item>
+        <color android:color="#FF051228" />
+    </item>
+    <!-- Cinematic Angkor Wat silhouette -->
+    <item>
+        <bitmap
+            android:alpha="0.88"
+            android:gravity="fill"
+            android:src="@drawable/img_angkor_luxury_dark_1797777178372" />
+    </item>
+    <!-- Sapphire navy atmospheric gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#640A1E46"
+                android:endColor="#D8051228"
+                android:startColor="#9C07142C"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Royal sapphire aura behind centerpiece -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.30"
+                android:endColor="#00051228"
+                android:gradientRadius="370dp"
+                android:startColor="#4C2563EB"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- Soft ice-sapphire lower mist -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.90"
+                android:endColor="#00051228"
+                android:gradientRadius="260dp"
+                android:startColor="#3060A5FA"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

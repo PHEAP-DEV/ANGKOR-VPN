@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Obsidian imperial black foundation -->
+    <item>
+        <color android:color="#FF090306" />
+    </item>
+    <!-- Angkor Wat silhouette -->
+    <item>
+        <bitmap
+            android:alpha="0.68"
+            android:gravity="fill"
+            android:src="@drawable/img_angkor_luxury_dark_1797777178372" />
+    </item>
+    <!-- Deep imperial ruby vignette -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#8C18050C"
+                android:endColor="#E8090306"
+                android:startColor="#C4120409"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Ruby emperor radiant halo -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.30"
+                android:endColor="#00090306"
+                android:gradientRadius="360dp"
+                android:startColor="#48E11D48"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- Warm ruby water reflection -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.90"
+                android:endColor="#00090306"
+                android:gradientRadius="260dp"
+                android:startColor="#28FB7185"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
