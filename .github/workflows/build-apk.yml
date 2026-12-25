@@ -37,6 +37,17 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Configure Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          test -n "$GOOGLE_SERVICES_JSON" || {
+            echo "::error::Set the GOOGLE_SERVICES_JSON repository secret to the Firebase google-services.json contents."
+            exit 1
+          }
+          umask 077
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
       - name: Create temporary debug signing key
         run: |
           keytool -genkeypair -v \
