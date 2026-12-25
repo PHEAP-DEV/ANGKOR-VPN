@@ -5,12 +5,14 @@ on:
     branches:
       - main
       - master
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Optional GitHub release tag"
+        description: "Optional GitHub release tag (e.g. v1.1.4)"
         required: false
-        default: "v1.1.3"
+        default: "v1.1.4"
         type: string
 
 permissions:
@@ -39,6 +41,21 @@ jobs:
         run: |
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager --install "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+
+      - name: Restore Firebase google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '\r\n ' | base64 -d > app/google-services.json
+            echo "Restored app/google-services.json from GitHub secret."
+          elif [ -f app/google-services.json ]; then
+            echo "Using existing app/google-services.json from repository."
+          else
+            echo "::error::Missing app/google-services.json. Add the GOOGLE_SERVICES_JSON_BASE64 repository secret in GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          python3 -m json.tool app/google-services.json > /dev/null
 
       - name: Prepare debug signing key
         env:
@@ -70,10 +87,10 @@ jobs:
         run: |
           touch .env
           if [ -n "$ANGKOR_SERVER_API_URL" ]; then
-            echo "ANGKOR_SERVER_API_URL=$ANGKOR_SERVER_API_URL" >> .env
+            printf 'ANGKOR_SERVER_API_URL=%s\n' "$ANGKOR_SERVER_API_URL" >> .env
           fi
           if [ -n "$ANGKOR_API_KEY" ]; then
-            echo "ANGKOR_API_KEY=$ANGKOR_API_KEY" >> .env
+            printf 'ANGKOR_API_KEY=%s\n' "$ANGKOR_API_KEY" >> .env
           fi
 
       - name: Build debug APK
@@ -81,7 +98,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon --max-workers=2 --stacktrace :app:assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Angkor-VPN-debug-APK
@@ -90,20 +107,27 @@ jobs:
           retention-days: 30
 
       - name: Create or update GitHub release
-        if: github.event_name == 'workflow_dispatch'
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          INPUT_TAG: ${{ inputs.release_tag }}
         run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            RELEASE_TAG="${INPUT_TAG:-v1.1.4}"
+          else
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          fi
+          APK_NAME="Angkor-VPN-${RELEASE_TAG}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
+
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" app/build/outputs/apk/debug/app-debug.apk \
+            gh release upload "$RELEASE_TAG" "$APK_NAME" \
               --repo "$GITHUB_REPOSITORY" \
               --clobber
           else
-            gh release create "$RELEASE_TAG" app/build/outputs/apk/debug/app-debug.apk \
+            gh release create "$RELEASE_TAG" "$APK_NAME" \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
               --title "Angkor VPN ${RELEASE_TAG}" \
               --notes "Angkor VPN ${RELEASE_TAG} Android APK"
           fi
-
